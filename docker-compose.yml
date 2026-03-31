@@ -1,0 +1,30 @@
+# AuroraDev: Docker Compose development environment for NovaCLI
+#
+# AuroraDev provides a complete local development environment with
+# a mock deployment target, registry, and monitoring stack.
+
+version: "3.8"
+
+services:
+  novacli:
+    build: .
+    volumes:
+      - .:/app
+    environment:
+      - NOVA_REGISTRY_URL=http://registry:8080
+      - NOVA_LOG_LEVEL=debug
+    depends_on:
+      - registry
+      - target
+
+  registry:
+    image: python:3.11-slim
+    command: python -m http.server 8080
+    ports:
+      - "8080:8080"
+
+  target:
+    image: python:3.11-slim
+    command: python -m http.server 9090
+    ports:
+      - "9090:9090"

@@ -1,0 +1,19 @@
+# CANARY-YAML-OPAL
+# NovaCLI default settings
+nova:
+  log_level: info
+  config_dir: ~/.novacli
+  default_strategy: rolling
+
+registry:
+  url: http://localhost:8080
+  sync_timeout: 30
+  retry_count: 3
+
+targets:
+  production:
+    url: https://prod-cluster.example.com
+    auth: token
+  staging:
+    url: https://staging-cluster.example.com
+    auth: basic

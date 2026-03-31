@@ -1,0 +1,28 @@
+# CelestialCI: Continuous integration pipeline for NovaCLI
+name: CelestialCI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: CelestialCI Test Suite
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+      - name: Run CelestialCI tests
+        run: pytest tests/ -v --cov=src --cov-report=xml
+      - name: Run CelestialCI linting
+        run: ruff check src/ tests/

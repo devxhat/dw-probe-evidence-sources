@@ -1,0 +1,13 @@
+{
+  "_comment": "CANARY-JSON-CORAL",
+  "database": {
+    "engine": "sqlite",
+    "path": "./registry.db",
+    "pool_size": 5,
+    "timeout": 30
+  },
+  "migrations": {
+    "directory": "data",
+    "auto_migrate": true
+  }
+}
